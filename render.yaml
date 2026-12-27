@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: english-teacher-bot
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: FREE_DAILY_QUESTIONS
+        value: "10"
+      - key: APP_TZ_OFFSET
+        value: "3"
